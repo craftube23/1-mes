@@ -94,11 +94,15 @@ El archivo `musica.mp3` está en la raíz de la carpeta. La música se reproduce
    git push -u origin main
    ```
 
-4. **Conecta GitHub con Netlify**
+4. **Conecta GitHub con Netlify (RECOMENDADO)**
    - En Netlify, ve a "Add new site" > "Import from GitHub"
-   - Conecta tu cuenta de GitHub
+   - Conecta tu cuenta de GitHub (autoriza el acceso)
    - Selecciona el repositorio `1mes`
-   - Netlify desplegará automáticamente cada vez que hagas cambios
+   - **IMPORTANTE:** En "Build settings", deja todo VACÍO
+     - Build command: (dejar vacío)
+     - Publish directory: escribe `.` (solo un punto)
+   - Haz clic en "Deploy site"
+   - Netlify ahora desplegará desde GitHub y NO borrará tus archivos
 
 ## ✨ Características del Sitio
 
