@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Feliz primer mes, mi amor ❤️">
+    <title>Para Danna ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Pacifico&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-electrico: #00D4FF;
+            --azul-oscuro: #0A1628;
+            --azul-neon: #00FFEA;
+            --azul-medio: #1E3A5F;
+            --amarillo-buca: #FFD700;
+            --verde-buca: #00FF00;
+            --rosa-suave: #FF69B4;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 50%, #0D2137 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo con textura graffiti sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 234, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Efecto de humo psicodélico sutil */
+        .smoke-effect {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .smoke-particle {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .smoke-particle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .smoke-particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+        .smoke-particle:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-30px) rotate(10deg); opacity: 0.6; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header con título estilo graffiti */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-title {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(3rem, 12vw, 5rem);
+            color: #ffffff;
+            text-shadow: 
+                2px 2px 0 #000,
+                4px 4px 0 #000,
+                6px 6px 0 #000,
+                8px 8px 20px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--rosa-suave);
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Sticker del Atlético Bucaramanga */
+        .buca-sticker {
+            background: linear-gradient(135deg, var(--amarillo-buca), #FFA500);
+            color: var(--azul-oscuro);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transform: rotate(-3deg);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(-3deg) translateY(-5px); }
+        }
+
+        /* Galería Polaroid */
+        .polaroid-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin: 20px auto;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(0, 212, 255, 0.3);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f0f0f0, #d0d0d0);
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #333;
+            text-align: center;
+            margin-top: 15px;
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+        }
+
+        /* Controles del slider */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--azul-electrico), var(--azul-neon));
+            color: var(--azul-oscuro);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.6);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .slide-indicator {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--azul-electrico);
+            font-size: 1rem;
+            text-shadow: 0 0 10px var(--azul-neon);
+        }
+
+        /* Reproductor de música estilo cassette */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .cassette-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 3px solid var(--azul-electrico);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cassette-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .cassette-btn::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 8px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        .cassette-btn::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--azul-electrico) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .cassette-btn.playing::after {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .play-icon {
+            font-size: 1.5rem;
+            color: var(--azul-electrico);
+            z-index: 1;
+        }
+
+        /* Mensaje final */
+        .final-message {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .final-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            color: var(--azul-electrico);
+            text-shadow: 0 0 15px var(--azul-neon);
+            line-height: 1.6;
+        }
+
+        /* Corazones flotantes */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: heartFloat 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            .polaroid-img {
+                height: 250px;
+            }
+
+            .polaroid {
+                padding: 12px 12px 45px 12px;
+            }
+
+            .polaroid-caption {
+                font-size: 1.1rem;
+            }
+
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .music-player {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .cassette-btn {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Swipe indicator para móvil */
+        .swipe-hint {
+            text-align: center;
+            color: var(--azul-electrico);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            opacity: 0.7;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Pantalla de carga */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .loading-text {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--azul-electrico);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--azul-electrico), var(--azul-neon));
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio (inicia inmediatamente) -->
+    <audio id="bgMusic" loop autoplay playsinline>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Pantalla de carga -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-icon" id="loadingIcon">👁️</div>
+            <p class="loading-text" id="loadingText">🔍 Iniciando reconocimiento facial...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Efecto de humo de fondo -->
+    <div class="smoke-effect">
+        <div class="smoke-particle"></div>
+        <div class="smoke-particle"></div>
+        <div class="smoke-particle"></div>
+    </div>
+
+    <!-- Corazones flotantes -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container" id="mainContent" style="opacity: 0;">
+        <header class="header">
+            <h1 class="main-title">Danna mi pollita :3</h1>
+            <p class="subtitle">Feliz primer mes juntos ❤️</p>
+            <div class="buca-sticker">AB! 💛💚</div>
+        </header>
+
+        <!-- Galería de fotos Polaroid -->
+        <div class="polaroid-container">
+            <div class="polaroid" id="polaroid">
+                <img src="fotos/photo_1_2026-07-14_22-27-24.jpg" alt="Nuestra foto" class="polaroid-img" id="polaroidImg" onerror="this.src='https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+1'">
+                <p class="polaroid-caption" id="polaroidCaption">Feliz primer mes bb ❤️</p>
+            </div>
+        </div>
+
+        <!-- Controles del slider -->
+        <div class="slider-controls">
+            <button class="nav-btn" id="prevBtn" aria-label="Anterior">◀</button>
+            <span class="slide-indicator" id="slideIndicator">1 / 17</span>
+            <button class="nav-btn" id="nextBtn" aria-label="Siguiente">▶</button>
+        </div>
+
+        <p class="swipe-hint">👆 Desliza o usa los botones</p>
+
+        <!-- Mensaje final -->
+        <div class="final-message">
+            <p class="final-text">
+                Eres mi todo, mi pollita hermosa 🐣<br>
+                Gracias por hacer de este mes<br>
+                el más especial de mi vida
+            </p>
+        </div>
+    </div>
+
+    <!-- Reproductor de música -->
+    <div class="music-player">
+        <button class="cassette-btn" id="musicBtn" aria-label="Reproducir música">
+            <span class="play-icon">▶</span>
+        </button>
+    </div>
+
+    <script>
+        // Pantalla de carga con reconocimiento facial
+        const loadingSteps = [
+            '🔍 Iniciando reconocimiento facial...',
+            '👁️ Escaneando rostro...',
+            '💕 Comprobando si eres la mejor novia...',
+            '✅ ¡DATOS CONFIRMADOS! Eres Danna ❤️',
+            '🚀 Cargando memorias...'
+        ];
+
+        let currentLoadingStep = 0;
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingText = document.getElementById('loadingText');
+        const loadingIcon = document.getElementById('loadingIcon');
+        const progressFill = document.getElementById('progressFill');
+        const mainContent = document.getElementById('mainContent');
+
+        function runLoadingSequence() {
+            const interval = setInterval(() => {
+                if (currentLoadingStep < loadingSteps.length) {
+                    loadingText.textContent = loadingSteps[currentLoadingStep];
+                    progressFill.style.width = `${((currentLoadingStep + 1) / loadingSteps.length) * 100}%`;
+                    
+                    // Cambiar icono según el paso
+                    if (currentLoadingStep === 0) loadingIcon.textContent = '🔍';
+                    else if (currentLoadingStep === 1) loadingIcon.textContent = '👁️';
+                    else if (currentLoadingStep === 2) loadingIcon.textContent = '💕';
+                    else if (currentLoadingStep === 3) loadingIcon.textContent = '✅';
+                    else loadingIcon.textContent = '🚀';
+                    
+                    currentLoadingStep++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingScreen.classList.add('hidden');
+                        mainContent.style.opacity = '1';
+                        mainContent.style.transition = 'opacity 1s ease';
+                    }, 1000);
+                }
+            }, 1200);
+        }
+
+        // Iniciar secuencia de carga
+        window.addEventListener('load', runLoadingSequence);
+
+        // Intentar reproducir música inmediatamente
+        function tryPlayMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.querySelector('.play-icon').textContent = '⏸';
+            }).catch(() => {
+                console.log('Autoplay bloqueado, esperando interacción del usuario');
+            });
+        }
+
+        // Intentar reproducir al cargar
+        window.addEventListener('load', tryPlayMusic);
+
+        // También intentar reproducir cuando el usuario interactúe con la página
+        document.addEventListener('click', () => {
+            if (!isPlaying) {
+                tryPlayMusic();
+            }
+        }, { once: true });
+
+        document.addEventListener('touchstart', () => {
+            if (!isPlaying) {
+                tryPlayMusic();
+            }
+        }, { once: true });
+
+        // Datos de las 17 fotos y sus mensajes
+        const photos = [
+            { src: 'fotos/photo_1_2026-07-14_22-27-24.jpg', caption: 'Feliz primer mes bb ❤️' },
+            { src: 'fotos/photo_2_2026-07-14_22-27-24.jpg', caption: 'Mi pollita hermosa 🐣' },
+            { src: 'fotos/photo_3_2026-07-14_22-27-24.jpg', caption: 'Gracias por estar en mi vida, mi reina' },
+            { src: 'fotos/photo_4_2026-07-14_22-27-24.jpg', caption: 'Gracias por ser mi compañera en todo' },
+            { src: 'fotos/photo_5_2026-07-14_22-27-24.jpg', caption: 'La mejor novia del mundo y la mejor hincha del Bucaramanga 💛💚' },
+            { src: 'fotos/photo_6_2026-07-14_22-27-24.jpg', caption: 'Mi persona favorita 🌟' },
+            { src: 'fotos/photo_7_2026-07-14_22-27-24.jpg', caption: 'Cada momento contigo es especial' },
+            { src: 'fotos/photo_8_2026-07-14_22-27-24.jpg', caption: 'Te amo más cada día 💙' },
+            { src: 'fotos/photo_9_2026-07-14_22-27-24.jpg', caption: 'Nuestros momentos inolvidables ✨' },
+            { src: 'fotos/photo_10_2026-07-14_22-27-24.jpg', caption: 'Contigo todo es mejor 🌟' },
+            { src: 'fotos/photo_11_2026-07-14_22-27-24.jpg', caption: 'Eres mi sueño hecho realidad 💫' },
+            { src: 'fotos/photo_12_2026-07-14_22-27-24.jpg', caption: 'Amor de mi vida 💕' },
+            { src: 'fotos/photo_13_2026-07-14_22-27-24.jpg', caption: 'Cada día a tu lado es un regalo 🎁' },
+            { src: 'fotos/photo_14_2026-07-14_22-27-24.jpg', caption: 'Mi mejor aventura eres tú 🚀' },
+            { src: 'fotos/photo_15_2026-07-14_22-27-24.jpg', caption: 'Para siempre juntos ♾️' },
+            { src: 'fotos/photo_16_2026-07-14_22-27-24.jpg', caption: 'Eres mi razón para sonreír 😊' },
+            { src: 'fotos/photo_17_2026-07-14_22-27-24.jpg', caption: 'Te amo infinitamente 💙' }
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = photos.length;
+
+        // Elementos del DOM
+        const polaroidImg = document.getElementById('polaroidImg');
+        const polaroidCaption = document.getElementById('polaroidCaption');
+        const polaroid = document.getElementById('polaroid');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideIndicator = document.getElementById('slideIndicator');
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Función para actualizar el slide
+        function updateSlide() {
+            const photo = photos[currentSlide];
+            
+            // Efecto de transición
+            polaroid.style.opacity = '0';
+            polaroid.style.transform = 'rotate(-2deg) scale(0.95)';
+            
+            setTimeout(() => {
+                polaroidImg.src = photo.src;
+                polaroidImg.onerror = function() {
+                    this.src = `https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+${currentSlide + 1}`;
+                };
+                polaroidCaption.textContent = photo.caption;
+                slideIndicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+                
+                polaroid.style.opacity = '1';
+                polaroid.style.transform = 'rotate(-2deg) scale(1)';
+            }, 200);
+        }
+
+        // Navegación
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        // Event listeners para botones
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Soporte para swipe en móvil
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        polaroid.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        polaroid.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+
+        // Soporte para teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Control de música
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.querySelector('.play-icon').textContent = '▶';
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log('Autoplay bloqueado, usuario debe interactuar primero');
+                });
+                musicBtn.classList.add('playing');
+                musicBtn.querySelector('.play-icon').textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Intentar autoplay al cargar
+        window.addEventListener('load', () => {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.querySelector('.play-icon').textContent = '⏸';
+            }).catch(() => {
+                console.log('Autoplay bloqueado por navegador');
+            });
+        });
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💙', '💚', '💛', '🩵'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Generar corazones periódicamente
+        setInterval(createHeart, 800);
+
+        // Inicializar
+        updateSlide();
+    </script>
+</body>
+</html>
