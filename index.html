@@ -6,6 +6,9 @@
     <meta name="description" content="Feliz primer mes, mi amor ❤️">
     <title>Para Danna ❤️</title>
     
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -481,7 +484,7 @@
         <!-- Galería de fotos Polaroid -->
         <div class="polaroid-container">
             <div class="polaroid" id="polaroid">
-                <img src="fotos/photo_1_2026-07-14_22-27-24.jpg" alt="Nuestra foto" class="polaroid-img" id="polaroidImg" onerror="this.src='https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+1'">
+                <img src="fotos/photo_1_2026-07-14_22-27-24.jpg" alt="Nuestra foto" class="polaroid-img" id="polaroidImg">
                 <p class="polaroid-caption" id="polaroidCaption">Feliz primer mes bb ❤️</p>
             </div>
         </div>
@@ -619,6 +622,19 @@
         const bgMusic = document.getElementById('bgMusic');
         const heartsContainer = document.getElementById('heartsContainer');
 
+        // Placeholder local (sin depender de servicios externos)
+        function placeholderFor(numero) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="350" height="300">` +
+                `<rect width="350" height="300" fill="#1E3A5F"/>` +
+                `<text x="175" y="160" fill="#00D4FF" font-family="sans-serif" font-size="28" text-anchor="middle">Foto ${numero}</text>` +
+                `</svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        polaroidImg.onerror = function() {
+            this.src = placeholderFor(currentSlide + 1);
+        };
+
         // Función para actualizar el slide
         function updateSlide() {
             const photo = photos[currentSlide];
@@ -629,9 +645,6 @@
             
             setTimeout(() => {
                 polaroidImg.src = photo.src;
-                polaroidImg.onerror = function() {
-                    this.src = `https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+${currentSlide + 1}`;
-                };
                 polaroidCaption.textContent = photo.caption;
                 slideIndicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
                 
