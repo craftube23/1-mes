@@ -442,6 +442,35 @@
             background: linear-gradient(90deg, var(--azul-electrico), var(--azul-neon));
             transition: width 0.3s ease;
         }
+
+        /* Estados de error */
+        .cassette-btn[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .cassette-btn[disabled]:hover {
+            transform: none;
+        }
+
+        .status-notice {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            max-width: min(320px, calc(100vw - 40px));
+            z-index: 200;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--rosa-suave);
+            background: rgba(10, 22, 40, 0.92);
+            color: #fff;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .status-notice[hidden] {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -481,7 +510,7 @@
         <!-- Galería de fotos Polaroid -->
         <div class="polaroid-container">
             <div class="polaroid" id="polaroid">
-                <img src="fotos/photo_1_2026-07-14_22-27-24.jpg" alt="Nuestra foto" class="polaroid-img" id="polaroidImg" onerror="this.src='https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+1'">
+                <img src="fotos/photo_1_2026-07-14_22-27-24.jpg" alt="Nuestra foto" class="polaroid-img" id="polaroidImg">
                 <p class="polaroid-caption" id="polaroidCaption">Feliz primer mes bb ❤️</p>
             </div>
         </div>
@@ -512,77 +541,110 @@
         </button>
     </div>
 
+    <!-- Avisos (fallos de música, fotos, etc.) -->
+    <div class="status-notice" id="statusNotice" role="status" aria-live="polite" hidden></div>
+
     <script>
+        'use strict';
+
+        // Errores no capturados: se registran y se muestran en pantalla
+        window.addEventListener('error', (e) => {
+            reportError('No se pudo cargar todo el sitio.', e.error || e.message);
+        });
+
+        window.addEventListener('unhandledrejection', (e) => {
+            reportError('Algo falló al cargar el sitio.', e.reason);
+        });
+
+        function reportError(mensaje, causa) {
+            console.error(mensaje, causa);
+            showNotice(mensaje);
+        }
+
+        function showNotice(mensaje) {
+            const notice = document.getElementById('statusNotice');
+            if (!notice) return;
+            notice.textContent = mensaje;
+            notice.hidden = false;
+        }
+
+        // Devuelve el elemento o falla con un mensaje claro en lugar de un TypeError opaco
+        function requireElement(id) {
+            const el = document.getElementById(id);
+            if (!el) throw new Error(`Falta el elemento #${id} en el HTML`);
+            return el;
+        }
+
+        // Elementos del DOM
+        const loadingScreen = requireElement('loadingScreen');
+        const loadingText = requireElement('loadingText');
+        const loadingIcon = requireElement('loadingIcon');
+        const progressFill = requireElement('progressFill');
+        const mainContent = requireElement('mainContent');
+        const polaroidImg = requireElement('polaroidImg');
+        const polaroidCaption = requireElement('polaroidCaption');
+        const polaroid = requireElement('polaroid');
+        const prevBtn = requireElement('prevBtn');
+        const nextBtn = requireElement('nextBtn');
+        const slideIndicator = requireElement('slideIndicator');
+        const musicBtn = requireElement('musicBtn');
+        const bgMusic = requireElement('bgMusic');
+        const heartsContainer = requireElement('heartsContainer');
+
         // Pantalla de carga con reconocimiento facial
         const loadingSteps = [
-            '🔍 Iniciando reconocimiento facial...',
-            '👁️ Escaneando rostro...',
-            '💕 Comprobando si eres la mejor novia...',
-            '✅ ¡DATOS CONFIRMADOS! Eres Danna ❤️',
-            '🚀 Cargando memorias...'
+            { texto: '🔍 Iniciando reconocimiento facial...', icono: '🔍' },
+            { texto: '👁️ Escaneando rostro...', icono: '👁️' },
+            { texto: '💕 Comprobando si eres la mejor novia...', icono: '💕' },
+            { texto: '✅ ¡DATOS CONFIRMADOS! Eres Danna ❤️', icono: '✅' },
+            { texto: '🚀 Cargando memorias...', icono: '🚀' }
         ];
 
         let currentLoadingStep = 0;
-        const loadingScreen = document.getElementById('loadingScreen');
-        const loadingText = document.getElementById('loadingText');
-        const loadingIcon = document.getElementById('loadingIcon');
-        const progressFill = document.getElementById('progressFill');
-        const mainContent = document.getElementById('mainContent');
+        let contentRevealed = false;
+
+        function revealContent() {
+            if (contentRevealed) return;
+            contentRevealed = true;
+            loadingScreen.classList.add('hidden');
+            mainContent.style.transition = 'opacity 1s ease';
+            mainContent.style.opacity = '1';
+        }
 
         function runLoadingSequence() {
             const interval = setInterval(() => {
-                if (currentLoadingStep < loadingSteps.length) {
-                    loadingText.textContent = loadingSteps[currentLoadingStep];
-                    progressFill.style.width = `${((currentLoadingStep + 1) / loadingSteps.length) * 100}%`;
-                    
-                    // Cambiar icono según el paso
-                    if (currentLoadingStep === 0) loadingIcon.textContent = '🔍';
-                    else if (currentLoadingStep === 1) loadingIcon.textContent = '👁️';
-                    else if (currentLoadingStep === 2) loadingIcon.textContent = '💕';
-                    else if (currentLoadingStep === 3) loadingIcon.textContent = '✅';
-                    else loadingIcon.textContent = '🚀';
-                    
-                    currentLoadingStep++;
-                } else {
+                try {
+                    if (currentLoadingStep < loadingSteps.length) {
+                        const step = loadingSteps[currentLoadingStep];
+                        loadingText.textContent = step.texto;
+                        loadingIcon.textContent = step.icono;
+                        progressFill.style.width = `${((currentLoadingStep + 1) / loadingSteps.length) * 100}%`;
+                        currentLoadingStep++;
+                    } else {
+                        clearInterval(interval);
+                        setTimeout(revealContent, 1000);
+                    }
+                } catch (err) {
+                    // Si la animación falla, el contenido se muestra igual
                     clearInterval(interval);
-                    setTimeout(() => {
-                        loadingScreen.classList.add('hidden');
-                        mainContent.style.opacity = '1';
-                        mainContent.style.transition = 'opacity 1s ease';
-                    }, 1000);
+                    reportError('La animación de carga falló, mostrando el contenido.', err);
+                    revealContent();
                 }
             }, 1200);
+
+            // Red de seguridad: nunca dejar a la usuaria en la pantalla negra
+            setTimeout(revealContent, loadingSteps.length * 1200 + 5000);
         }
 
-        // Iniciar secuencia de carga
-        window.addEventListener('load', runLoadingSequence);
-
-        // Intentar reproducir música inmediatamente
-        function tryPlayMusic() {
-            bgMusic.play().then(() => {
-                isPlaying = true;
-                musicBtn.classList.add('playing');
-                musicBtn.querySelector('.play-icon').textContent = '⏸';
-            }).catch(() => {
-                console.log('Autoplay bloqueado, esperando interacción del usuario');
-            });
+        function startWhenLoaded(fn) {
+            if (document.readyState === 'complete') {
+                fn();
+            } else {
+                window.addEventListener('load', fn, { once: true });
+            }
         }
 
-        // Intentar reproducir al cargar
-        window.addEventListener('load', tryPlayMusic);
-
-        // También intentar reproducir cuando el usuario interactúe con la página
-        document.addEventListener('click', () => {
-            if (!isPlaying) {
-                tryPlayMusic();
-            }
-        }, { once: true });
-
-        document.addEventListener('touchstart', () => {
-            if (!isPlaying) {
-                tryPlayMusic();
-            }
-        }, { once: true });
+        startWhenLoaded(runLoadingSequence);
 
         // Datos de las 17 fotos y sus mensajes
         const photos = [
@@ -608,33 +670,46 @@
         let currentSlide = 0;
         const totalSlides = photos.length;
 
-        // Elementos del DOM
-        const polaroidImg = document.getElementById('polaroidImg');
-        const polaroidCaption = document.getElementById('polaroidCaption');
-        const polaroid = document.getElementById('polaroid');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const slideIndicator = document.getElementById('slideIndicator');
-        const musicBtn = document.getElementById('musicBtn');
-        const bgMusic = document.getElementById('bgMusic');
-        const heartsContainer = document.getElementById('heartsContainer');
+        // Placeholder local: no depende de ningún servicio externo
+        function placeholderFor(numero) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="350" height="300">` +
+                `<rect width="100%" height="100%" fill="#1E3A5F"/>` +
+                `<text x="50%" y="50%" fill="#00D4FF" font-family="sans-serif" font-size="28"` +
+                ` text-anchor="middle" dominant-baseline="middle">Foto ${numero}</text></svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        // La foto que falla se sustituye una sola vez (evita el bucle de onerror)
+        function handleImageError() {
+            const numero = currentSlide + 1;
+            if (polaroidImg.dataset.fallback === String(numero)) return;
+            polaroidImg.dataset.fallback = String(numero);
+            console.warn(`No se pudo cargar la foto ${numero} (${photos[currentSlide].src})`);
+            polaroidImg.src = placeholderFor(numero);
+            showNotice('Algunas fotos no se pudieron cargar. Revisa la carpeta fotos/.');
+        }
+
+        polaroidImg.addEventListener('error', handleImageError);
+
+        // El fallo pudo ocurrir antes de registrar el listener (imagen en caché)
+        if (polaroidImg.complete && polaroidImg.naturalWidth === 0) {
+            handleImageError();
+        }
 
         // Función para actualizar el slide
         function updateSlide() {
             const photo = photos[currentSlide];
-            
+
             // Efecto de transición
             polaroid.style.opacity = '0';
             polaroid.style.transform = 'rotate(-2deg) scale(0.95)';
-            
+
             setTimeout(() => {
+                delete polaroidImg.dataset.fallback;
                 polaroidImg.src = photo.src;
-                polaroidImg.onerror = function() {
-                    this.src = `https://via.placeholder.com/350x300/1E3A5F/00D4FF?text=Foto+${currentSlide + 1}`;
-                };
                 polaroidCaption.textContent = photo.caption;
                 slideIndicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
-                
+
                 polaroid.style.opacity = '1';
                 polaroid.style.transform = 'rotate(-2deg) scale(1)';
             }, 200);
@@ -656,8 +731,8 @@
         prevBtn.addEventListener('click', prevSlide);
 
         // Soporte para swipe en móvil
-        let touchStartX = 0;
-        let touchEndX = 0;
+        let touchStartX = null;
+        let touchEndX = null;
 
         polaroid.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
@@ -669,9 +744,12 @@
         });
 
         function handleSwipe() {
+            if (touchStartX === null || touchEndX === null) return;
             const swipeThreshold = 50;
             const diff = touchStartX - touchEndX;
-            
+            touchStartX = null;
+            touchEndX = null;
+
             if (Math.abs(diff) > swipeThreshold) {
                 if (diff > 0) {
                     nextSlide();
@@ -687,52 +765,109 @@
             if (e.key === 'ArrowLeft') prevSlide();
         });
 
-        // Control de música
-        let isPlaying = false;
+        // Control de música: la UI sigue al estado real del <audio>
+        let musicUnavailable = false;
 
-        musicBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                bgMusic.pause();
-                musicBtn.classList.remove('playing');
-                musicBtn.querySelector('.play-icon').textContent = '▶';
-            } else {
-                bgMusic.play().catch(e => {
-                    console.log('Autoplay bloqueado, usuario debe interactuar primero');
-                });
-                musicBtn.classList.add('playing');
-                musicBtn.querySelector('.play-icon').textContent = '⏸';
-            }
-            isPlaying = !isPlaying;
+        bgMusic.addEventListener('play', () => {
+            musicBtn.classList.add('playing');
+            musicBtn.querySelector('.play-icon').textContent = '⏸';
+            musicBtn.setAttribute('aria-label', 'Pausar música');
         });
 
-        // Intentar autoplay al cargar
-        window.addEventListener('load', () => {
-            bgMusic.play().then(() => {
-                isPlaying = true;
-                musicBtn.classList.add('playing');
-                musicBtn.querySelector('.play-icon').textContent = '⏸';
-            }).catch(() => {
-                console.log('Autoplay bloqueado por navegador');
+        bgMusic.addEventListener('pause', () => {
+            musicBtn.classList.remove('playing');
+            musicBtn.querySelector('.play-icon').textContent = '▶';
+            musicBtn.setAttribute('aria-label', 'Reproducir música');
+        });
+
+        // El <audio> no dispara excepciones: hay que escuchar su evento 'error'
+        bgMusic.addEventListener('error', () => {
+            disableMusic('No se pudo cargar musica.mp3.', bgMusic.error);
+        });
+
+        bgMusic.querySelectorAll('source').forEach((source) => {
+            source.addEventListener('error', () => {
+                disableMusic(`No se pudo cargar ${source.getAttribute('src')}.`, null);
             });
+        });
+
+        function disableMusic(mensaje, causa) {
+            if (musicUnavailable) return;
+            musicUnavailable = true;
+            console.error(mensaje, causa);
+            musicBtn.disabled = true;
+            musicBtn.setAttribute('aria-label', 'Música no disponible');
+            musicBtn.title = 'Música no disponible';
+            showNotice(`${mensaje} El sitio funciona igual, pero sin música.`);
+        }
+
+        // Devuelve la promesa para que quien llame decida qué hacer con el fallo
+        function tryPlayMusic() {
+            if (musicUnavailable) return Promise.resolve(false);
+            const played = bgMusic.play();
+            if (!played || typeof played.then !== 'function') {
+                // Navegadores antiguos: play() no devuelve promesa
+                return Promise.resolve(!bgMusic.paused);
+            }
+            return played.then(() => true).catch((err) => {
+                if (err && err.name === 'NotAllowedError') {
+                    console.info('Autoplay bloqueado, esperando interacción del usuario');
+                } else if (err && err.name === 'NotSupportedError') {
+                    disableMusic('Este navegador no puede reproducir musica.mp3.', err);
+                } else {
+                    reportError('La música no se pudo reproducir.', err);
+                }
+                return false;
+            });
+        }
+
+        // Intentar autoplay al cargar y, si el navegador lo bloquea, en la primera interacción
+        startWhenLoaded(tryPlayMusic);
+
+        document.addEventListener('click', () => {
+            if (bgMusic.paused) tryPlayMusic();
+        }, { once: true });
+
+        document.addEventListener('touchstart', () => {
+            if (bgMusic.paused) tryPlayMusic();
+        }, { once: true });
+
+        musicBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                tryPlayMusic().then((ok) => {
+                    if (!ok && !musicUnavailable) {
+                        showNotice('No se pudo iniciar la música. Intenta tocar de nuevo.');
+                    }
+                });
+            } else {
+                bgMusic.pause();
+            }
         });
 
         // Crear corazones flotantes
         function createHeart() {
             const heart = document.createElement('div');
             heart.className = 'heart';
-            heart.innerHTML = ['❤️', '💙', '💚', '💛', '🩵'][Math.floor(Math.random() * 5)];
+            heart.textContent = ['❤️', '💙', '💚', '💛', '🩵'][Math.floor(Math.random() * 5)];
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
             heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
             heartsContainer.appendChild(heart);
-            
+
             setTimeout(() => {
                 heart.remove();
             }, 7000);
         }
 
-        // Generar corazones periódicamente
-        setInterval(createHeart, 800);
+        // Generar corazones periódicamente; un fallo aquí no debe romper el resto
+        const heartsInterval = setInterval(() => {
+            try {
+                createHeart();
+            } catch (err) {
+                clearInterval(heartsInterval);
+                console.error('Se detuvieron los corazones flotantes.', err);
+            }
+        }, 800);
 
         // Inicializar
         updateSlide();
